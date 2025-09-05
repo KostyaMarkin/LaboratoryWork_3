@@ -9,7 +9,7 @@ import java.util.Date;
 
 @Service
 @Qualifier("ModifySystemTimeResponseService")
-public class ModifySystemTimeResponseService implements ModifyResonseService{
+public class ModifySystemTimeResponseService implements ModifyResponseService {
 
     @Override
     public Response modify(Response response){

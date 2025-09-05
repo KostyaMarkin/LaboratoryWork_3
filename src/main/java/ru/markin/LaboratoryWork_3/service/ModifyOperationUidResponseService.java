@@ -8,7 +8,7 @@ import java.util.UUID;
 
 @Service
 @Qualifier("ModifyOperationUidResponseService")
-public class ModifyOperationUidResponseService implements ModifyResonseService {
+public class ModifyOperationUidResponseService implements ModifyResponseService {
 
 
     @Override

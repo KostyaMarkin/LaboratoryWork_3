@@ -16,7 +16,7 @@ import ru.markin.LaboratoryWork_3.exception.UnsupportedCodException;
 import ru.markin.LaboratoryWork_3.exception.ValidationFailedException;
 import ru.markin.LaboratoryWork_3.model.Request;
 import ru.markin.LaboratoryWork_3.model.Response;
-import ru.markin.LaboratoryWork_3.service.ModifyResonseService;
+import ru.markin.LaboratoryWork_3.service.ModifyResponseService;
 import ru.markin.LaboratoryWork_3.service.ValidationService;
 import ru.markin.LaboratoryWork_3.util.DateTimeUtil;
 import ru.markin.LaboratoryWork_3.util.ErrorCodes;
@@ -28,12 +28,12 @@ import java.util.Date;
 public class MyController {
 
     private final ValidationService validationService;
-    private final ModifyResonseService modifyResonseService;
+    private final ModifyResponseService modifyResponseService;
 
     @Autowired
-    public MyController(ValidationService validationService, @Qualifier("ModifySystemTimeResponseService") ModifyResonseService modifyResonseService) {
+    public MyController(ValidationService validationService, @Qualifier("ModifySystemTimeResponseService") ModifyResponseService modifyResponseService) {
         this.validationService = validationService;
-        this.modifyResonseService = modifyResonseService;
+        this.modifyResponseService = modifyResponseService;
     }
 
     @PostMapping(value = "/feedback")
@@ -67,8 +67,7 @@ public class MyController {
             response.setErrorMessage(ErrorMessages.UNSOPPORTED);
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
-        modifyResonseService.modify(response);
-
+        modifyResponseService.modify(response);
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }
